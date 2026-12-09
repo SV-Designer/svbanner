@@ -107,6 +107,13 @@ button { font: inherit; color: inherit; }
   background: linear-gradient(var(--ink), var(--ink)) center / 50% 2px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 2px 50% no-repeat; }
 .picker.on::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; box-shadow: 0 0 0 1px var(--ink); pointer-events: none; }
 .swatches + .msg { margin-top: 4px; }
+html.cp-picking, html.cp-picking * { cursor: crosshair !important; }   /* 滴管吸色中 */
+.cp-loupe { position: fixed; z-index: 9999; width: 28px; height: 28px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 2px #FFF, 0 0 0 3px rgba(0,0,0,.25), 0 2px 8px rgba(0,0,0,.2); }
+.cp-loupe[hidden] { display: none; }
+html.cp-gradmode canvas[id^="cv-"] { cursor: crosshair; }   /* 漸層：在預覽圖上拖曳調方向 */
+.cp-gline { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 9999; pointer-events: none; display: none; }
+.cp-gline line { stroke: #FFF; stroke-width: 2; filter: drop-shadow(0 0 2px rgba(0,0,0,.5)); }
+.cp-gline circle { stroke: #FFF; stroke-width: 2; filter: drop-shadow(0 1px 3px rgba(0,0,0,.35)); }
 
 /* 預覽 */
 .preview { position: sticky; top: 24px; display: grid; gap: 24px; }
@@ -262,3 +269,8 @@ canvas.pannable.panning { cursor: grabbing; }
 .tkk-fest .check, .check.tkk-all { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 24px; cursor: pointer; }
 .check.tkk-all { margin-top: 10px; font-weight: 600; }
 .tkk-fest input, .tkk-all input { width: 16px; height: 16px; margin: 0; accent-color: var(--ink); }
+
+/* 電商預覽：入口 App 版、霸方兩張並排 */
+.pv-eapp canvas { width: 50%; }
+.pv-ba { display: grid; grid-template-columns: 336fr 300fr; gap: 16px; align-items: start; max-width: 60%; }
+.pv-ba .pv canvas { width: 100%; }
