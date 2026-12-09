@@ -274,12 +274,6 @@
     <div class="dl-bar">
       <p class="msg err" id="blockMsg"></p>
     </div>
-    <!-- 提醒框：放在預覽圖最下面（使用者 12-09 從預覽最上面搬下來） -->
-    <p class="remind">
-      <span class="seg-b"><span class="ic save"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span><span>完稿點 <b>出圖＋存檔</b> 會下載一包zip  (含圖＋製作檔.svbanner）</span></span>
-      <span class="seg-b"><span class="ic open"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5"/><path d="m7 10 5-5 5 5"/><path d="M5 20h14"/></svg></span><span><b>匯入舊檔</b> 可匯入過去.svbanner進行微調</span></span>
-      <span class="seg-b"><span class="ic"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg></span><span><b>清空頁面</b></span></span>
-    </p>
   </section>
 </main>
 
@@ -320,6 +314,28 @@
     <div class="tkk-grid" id="tkkGrid"></div>
   </section>
 </main>
+
+<!-- 右下角問號：說明小視窗（使用者 2026-12-09 要；行銷／電商各顯示自己的模版指南，靠 html 的 data-app 切） -->
+<button type="button" class="help-fab" id="helpBtn" aria-label="說明" aria-expanded="false" aria-controls="helpPop">?</button>
+<div class="help-pop" id="helpPop" hidden>
+  <!-- 原本預覽圖下面的提醒框，使用者 12-09 要搬進問號、分三行 -->
+  <div class="help-tips">
+    <p class="help-row"><span class="num">1</span><span>完稿點 <span class="ghost solid ic"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>出圖＋存檔</span> 會下載一包zip  (含圖＋製作檔.svbanner）</span></p>
+    <p class="help-row"><span class="num">2</span><span><span class="ghost ic"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5"/><path d="m7 10 5-5 5 5"/><path d="M5 20h14"/></svg>匯入舊檔</span> 可匯入過去.svbanner進行微調</span></p>
+    <p class="help-row"><span class="num">3</span><span class="help-inline"><svg class="help-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg><b>清空頁面</b></span></p>
+  </div>
+  <a class="help-link only-feature" href="https://app.notion.com/p/streetvoice/SV-313147c2c912800495e0c9e7f954c63d?source=copy_link" target="_blank" rel="noopener">模版指南</a>
+  <a class="help-link only-shop" href="https://app.notion.com/p/streetvoice/SV-313147c2c91280a0b3aadb6b9c3634ce?source=copy_link" target="_blank" rel="noopener">模版指南</a>
+</div>
+<script>
+(() => {
+  const btn = document.getElementById('helpBtn'), pop = document.getElementById('helpPop');
+  const set = (on) => { pop.hidden = !on; btn.setAttribute('aria-expanded', on); btn.classList.toggle('on', on); };
+  btn.addEventListener('click', (e) => { e.stopPropagation(); set(pop.hidden); });
+  document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target)) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+})();
+</script>
 
 <script src="templates.js"></script>
 <script src="colorpicker.js"></script>

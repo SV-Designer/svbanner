@@ -186,14 +186,6 @@ canvas.pannable.panning { cursor: grabbing; }
 .icon-btn { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--muted); cursor: pointer; }
 .icon-btn:hover { background: var(--tray); color: var(--err); }
 .icon-btn:active { transform: scale(.92); }
-/* 提醒：細框單行＋淡彩圖示、中間細分隔線（使用者 2026-12-09 從 3 款挑 B；變體在 分析/提醒框變體/） */
-.remind { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0; padding: 7px 16px 7px 7px; border: 1px solid var(--field); border-radius: 20px; font-size: 13px; line-height: 20px; color: var(--muted); }
-.remind .seg-b { display: inline-flex; align-items: center; gap: 8px; }
-.remind .seg-b + .seg-b::before { content: ""; width: 1px; height: 16px; margin-right: 6px; background: var(--line); }
-.remind .ic { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; }
-.remind .ic { background: #F2F2F7; color: var(--muted); }   /* 圖示淺灰底＋灰箭頭（使用者 2026-12-09 從綠／藍改淺灰；#F2F2F7＝Apple systemGray6） */
-.remind b { color: var(--ink); font-weight: 600; }
-@media (max-width: 960px) { .remind { flex-direction: column; align-items: stretch; gap: 6px; padding: 7px 12px 7px 7px; border-radius: 19px; } .remind .seg-b { align-items: flex-start; } .remind .seg-b + .seg-b::before { display: none; } .remind .seg-b > span:last-child { padding-top: 2px; } }
 @media (max-width: 960px) { .file-bar { margin-left: 0; flex-wrap: wrap; } }
 
 
@@ -274,3 +266,23 @@ canvas.pannable.panning { cursor: grabbing; }
 .pv-eapp canvas { width: 50%; }
 .pv-ba { display: grid; grid-template-columns: 336fr 300fr; gap: 16px; align-items: start; max-width: 60%; }
 .pv-ba .pv canvas { width: 100%; }
+
+/* 右下角問號＋說明小視窗（使用者 2026-12-09 要；白底＋細框線，問號 40% 黑（使用者 12-09 嫌同框線色太淡、要深一點）） */
+.help-fab { position: fixed; right: 24px; bottom: 24px; z-index: 40; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: #FFF; color: rgba(0,0,0,.4); font: 400 24px/1 var(--font); display: grid; place-items: center; cursor: pointer; box-shadow: inset 0 0 0 1px var(--field), 0 4px 14px rgba(0,0,0,.10); transition: transform .15s, box-shadow .15s; }
+.help-fab:hover, .help-fab.on { color: rgba(0,0,0,.6); box-shadow: inset 0 0 0 1px var(--field-hover), 0 4px 14px rgba(0,0,0,.14); transform: scale(1.05); }
+.help-pop { position: fixed; right: 24px; bottom: 84px; z-index: 40; width: max-content; max-width: calc(100vw - 48px); padding: 8px; background: #FFF; border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.18), 0 0 0 1px var(--line); display: grid; gap: 2px; }
+.help-link { display: block; padding: 10px 14px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14px; line-height: 20px; }
+.help-link::after { content: " ↗"; color: var(--muted); }
+.help-link:hover { background: var(--tray); }
+html[data-app="shop"] .only-feature, html:not([data-app="shop"]) .only-shop { display: none; }
+
+/* 問號裡的三行提醒（原預覽圖下面的提醒框，使用者 12-09 搬進來；行首數字、按鈕名做成頂列同款按鈕的樣子，只是圖、不能點（使用者 12-09 定）） */
+.help-tips { display: grid; gap: 12px; padding: 10px 14px 12px 8px; margin-bottom: 4px; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 20px; color: var(--muted); }
+.help-row { display: flex; align-items: center; gap: 10px; margin: 0; }
+.help-row .num { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #F2F2F7; color: var(--muted); font-size: 12px; font-weight: 600; }   /* 行首數字（使用者 12-09 從圖示改數字） */
+.help-row .ghost { display: inline-flex; align-items: center; cursor: default; pointer-events: none; vertical-align: middle; margin: 0 2px; color: var(--ink); height: 24px; padding: 0 10px; gap: 4px; font-size: 12px; }   /* 比頂列小一號（頂列 32 高，使用者 12-09 嫌大） */
+.help-row .ghost svg { width: 12px; height: 12px; }   /* 同頂列的匯入舊檔／出圖＋存檔按鈕 */
+.help-row .ghost.solid { color: #fff; }
+.help-row b { color: var(--ink); font-weight: 600; }
+.help-inline { display: inline-flex; align-items: center; gap: 6px; }
+.help-ico { flex: none; color: var(--muted); }   /* 清空頁面前的圓圈箭頭＝頂列清空頁面同款（使用者 12-09 要） */
