@@ -1,0 +1,264 @@
+/* SV Banner｜外觀沿用 SV 小站（Apple 風：白底、灰托盤、白卡、膠囊鈕、1px 線框） */
+:root {
+  --bg: #FFFFFF;
+  --ink: #000000;
+  --muted: #6E6E73;
+  --tray: #F2F2F2;
+  --line: rgba(0, 0, 0, .08);
+  --field: rgba(0, 0, 0, .14);
+  --field-hover: rgba(0, 0, 0, .24);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .08);
+  --raise-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+  --ok: #2FC07A;       /* MyOS 11 色：樹綠 */
+  --err: #FF4551;      /* MyOS 11 色：珊瑚紅（使用者 2026-12-08 指定） */
+  --warn: #9A6200;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/24px var(--font); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* 頂列 */
+.top { display: flex; align-items: center; gap: 24px; padding: 20px 32px; border-bottom: 1px solid var(--line); }
+.top h1 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -.01em; }
+
+/* 灰底分段膠囊鈕 */
+.seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--tray); }
+.seg button { border: 0; background: none; padding: 8px 18px; border-radius: 999px; font-size: 14px; line-height: 20px; cursor: pointer; color: #1D1D1F; }
+.seg a { padding: 8px 18px; border-radius: 999px; font-size: 14px; line-height: 20px; color: #1D1D1F; text-decoration: none; }
+.seg button.on { background: #FFF; box-shadow: var(--raise-shadow); font-weight: 600; }
+.seg.small button { padding: 6px 22px; }
+.mode-step { padding: 12px; }
+.mode-step .seg { display: flex; }
+.mode-step .seg button { flex: 1; }
+
+/* 版面：左填寫、右預覽 */
+.layout { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 32px; padding: 24px 32px 48px; align-items: start; }
+.panel { display: grid; gap: 8px; padding: 8px; border-radius: 24px; background: var(--tray); }
+.step { padding: 20px; border-radius: 16px; background: var(--bg); }
+.step h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 17px; line-height: 24px; font-weight: 600; }
+.step h2 b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; line-height: 1; font-weight: 600; }
+.hint { margin: 10px 0 0; font-size: 13px; line-height: 20px; color: var(--muted); }
+.hint.top0 { margin: -6px 0 12px; }
+
+/* 標籤選擇 */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { height: 36px; padding: 0 14px; border: 1px solid var(--field); border-radius: 999px; background: none; font-size: 14px; cursor: pointer; transition: border-color .15s; }
+.chips button:hover { border-color: var(--field-hover); }
+.chips button.on { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+
+/* 上傳 */
+.drop { position: relative; display: grid; place-items: center; min-height: 140px; border: 1px dashed var(--field-hover); border-radius: 12px; cursor: pointer; text-align: center; overflow: hidden; transition: background .15s, border-color .15s; }
+.drop:hover, .drop.over { background: var(--tray); border-color: var(--ink); }
+.drop-txt { padding: 20px; font-size: 15px; font-weight: 600; }
+/* 12-09 使用者要：「點這裡選圖片」改成上傳圖示（參考 Upload 選單的托盤＋向上箭頭） */
+.up-ic { display: block; margin: 0 auto 8px; }
+.drop-txt small { font-size: 13px; font-weight: 400; color: var(--muted); }
+.drop img { display: block; max-width: 100%; max-height: 200px; }
+.drop.bad, .drop.bad:hover { border-color: var(--err); border-style: solid; }   /* 沒傳圖就點出圖：實心紅框（使用者 2026-12-09） */
+.drop.has { min-height: 0; padding: 12px; border-style: solid; border-color: var(--line); }
+.drop.has .drop-txt { position: absolute; inset: auto 12px 12px auto; padding: 4px 12px; border-radius: 999px; background: rgba(0,0,0,.7); color: #fff; font-size: 13px; line-height: 20px; }
+.drop.has .drop-txt small { display: none; }
+/* 12-09 刪除目前圖片的 X（同小樹封面縮圖的 X，大一號） */
+/* 12-09 使用者要拿掉一般歌單／滿版上傳區的「換一張」膠囊（有圖時點圖本身仍可換；刪除用右上 X）；小樹換底圖的「換一張」不受影響 */
+#drop.has #dropTxt { display: none; }
+.drop-x { position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: rgba(0,0,0,.7); color: #fff; display: grid; place-items: center; cursor: pointer; z-index: 1; }
+.drop-x[hidden] { display: none; }
+.drop-x:hover { background: #000; }
+
+/* 欄位 */
+.field + .field { margin-top: 14px; }
+.field + .field.sep { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }   /* 必填欄和選填欄之間的分隔線（跟「模糊範圍」上面那條同款） */
+.sep-tag { margin: 0 0 10px; font-size: 12px; line-height: 16px; color: var(--muted); }   /* 分隔線下的「選填」小標 */
+.text-step .field + .field { margin-top: 24px; }   /* 「填文字」四欄之間的上下間距 */
+.text-step .field + .field.sep { margin-top: 28px; padding-top: 20px; }
+.lab { display: block; margin-bottom: 6px; font-size: 13px; line-height: 20px; font-weight: 600; }
+.step h2 .opt { font-style: normal; font-weight: 400; font-size: 13px; color: var(--muted); }
+.lab i { font-style: normal; font-weight: 400; color: var(--muted); margin-left: 4px; }
+.field input, .field textarea {
+  width: 100%; padding: 10px 14px; border: 1px solid var(--field); border-radius: 12px; background: none;
+  font: 400 15px/22px var(--font); color: var(--ink); resize: vertical; transition: border-color .15s;
+}
+.field input:hover, .field textarea:hover { border-color: var(--field-hover); }
+.field input:focus, .field textarea:focus { outline: 0; border-color: var(--ink); }
+.field.bad input, .field.bad textarea { border-color: var(--err); }
+.field .check { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; line-height: 20px; cursor: pointer; }
+.field .check input { width: 16px; height: 16px; margin: 0; padding: 0; accent-color: var(--ink); cursor: pointer; }
+.msg { margin: 6px 0 0; font-size: 13px; line-height: 20px; color: var(--muted); }
+.msg:empty { display: none; }
+.msg.warn { color: var(--warn); }
+.msg.err { color: var(--err); font-weight: 600; }
+
+/* 底色 */
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.swatches button { width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); position: relative; }
+.swatches button.on::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; box-shadow: 0 0 0 1px var(--ink); }   /* 選中的黑框：離色圈 3、粗 1 */
+.swatches button[data-tag]::before { content: attr(data-tag); position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 6px; font-size: 11px; line-height: 14px; color: var(--muted); white-space: nowrap; }
+.swatches:has(button) { padding-bottom: 20px; }
+/* 調色盤：彩虹圈，中間一律白底＋號（使用者 2026-12-08 指定，選了色也不填色） */
+.picker { position: relative; width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+  background: conic-gradient(#FF4551, #F58C30, #FCCC3D, #8AD242, #2FC07A, #1FD4C5, #00A0F2, #3869FB, #5F27FA, #9653E3, #E359E1, #FF4551); }
+.picker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.picker span { position: absolute; inset: 7px; border-radius: 50%; background: #FFF; pointer-events: none; }
+/* ＋號用兩條線畫（文字「+」會因字型偏上下，不準置中） */
+.picker span::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(var(--ink), var(--ink)) center / 50% 2px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 2px 50% no-repeat; }
+.picker.on::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; box-shadow: 0 0 0 1px var(--ink); pointer-events: none; }
+.swatches + .msg { margin-top: 4px; }
+
+/* 預覽 */
+.preview { position: sticky; top: 24px; display: grid; gap: 24px; }
+.pv-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 15px; font-weight: 600; }
+.pv-head i { font-style: normal; font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 6px; }
+.pv-head > span { display: inline-flex; align-items: center; }
+.icon-dl { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-left: 6px; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--muted); cursor: pointer; }
+.icon-dl:hover { background: var(--tray); color: var(--ink); }
+.icon-dl:active { transform: scale(.92); }
+.icon-dl:disabled { opacity: .3; cursor: not-allowed; transform: none; background: none; }
+.pv canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow), 0 0 0 1px var(--line); background: var(--tray); }
+.pv-app canvas { width: 75%; }
+.ghost { height: 32px; padding: 0 14px; border: 1px solid var(--field); border-radius: 999px; background: none; font-size: 13px; cursor: pointer; }
+.ghost:hover { border-color: var(--ink); }
+.ghost.solid { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+.ghost.solid:hover { opacity: .85; }
+.ghost.ic { display: inline-flex; align-items: center; gap: 6px; }   /* 匯入舊檔＝上傳箭頭、出圖＋存檔＝下載箭頭 */
+.dl-bar { display: flex; align-items: center; gap: 16px; }
+.primary { height: 48px; padding: 0 32px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+.primary:active, .ghost:active { transform: scale(.97); }
+.primary:disabled, .ghost:disabled { opacity: .3; cursor: not-allowed; transform: none; }
+
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; padding: 16px; }
+  .preview { position: static; order: -1; }
+  .top { padding: 16px; flex-wrap: wrap; gap: 12px; }
+}
+
+/* 滑桿：1px 黑細線軌＋14px 黑色圓點 */
+.range { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.range-row { display: flex; align-items: center; gap: 12px; }
+.range-row small { font-size: 13px; color: var(--muted); flex: none; }
+.range input { flex: 1; -webkit-appearance: none; appearance: none; height: 24px; background: none; margin: 0; cursor: pointer; }
+.range input::-webkit-slider-runnable-track { height: 1px; background: var(--ink); }
+.range input::-moz-range-track { height: 1px; background: var(--ink); }
+.range input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6.5px; border-radius: 50%; background: var(--ink); }
+.range input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--ink); }
+
+/* 分頁：這次要出的每一張圖 */
+.tabs { display: flex; gap: 10px; padding: 16px 32px 0; overflow-x: auto; align-items: stretch; }
+.tab { position: relative; flex: none; }
+.tab > button:first-child { display: grid; gap: 6px; padding: 6px 6px 8px; border: 1px solid var(--field); border-radius: 14px; background: var(--bg); cursor: pointer; text-align: center; font-size: 13px; line-height: 18px; transition: border-color .15s; }
+.tab > button:first-child:hover { border-color: var(--field-hover); }
+.tab canvas { display: block; width: 120px; height: 58px; border-radius: 8px; background: var(--tray); }
+.tab.on > button:first-child { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+.tab.bad > button:first-child span::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: var(--err); vertical-align: 1px; }
+.tab .x { position: absolute; top: -7px; right: -7px; width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; padding: 0; cursor: pointer; opacity: 0; transition: opacity .15s; }
+.tab:hover .x, .tab .x:focus-visible { opacity: 1; }
+.tab[draggable="true"] > button:first-child { cursor: grab; }
+.tab.dragging { opacity: .4; }
+.tab.drop-l::before, .tab.drop-r::after { content: ""; position: absolute; top: 4px; bottom: 4px; width: 3px; border-radius: 2px; background: var(--ink); }
+.tab.drop-l::before { left: -7px; }
+.tab.drop-r::after { right: -7px; }
+.tab-add { flex: none; display: grid; place-items: center; align-content: center; gap: 2px; width: 134px; border: 1px dashed var(--field-hover); border-radius: 14px; background: none; cursor: pointer; font-size: 13px; color: var(--muted); }
+.tab-add b { font-size: 22px; line-height: 24px; font-weight: 400; color: var(--ink); }
+.tab-add:hover { border-color: var(--ink); color: var(--ink); }
+@media (max-width: 960px) { .tabs { padding: 12px 16px 0; } }
+
+/* 頂列右側：工作檔 */
+.file-bar { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.save-state { font-size: 13px; color: var(--muted); margin-right: 8px; }
+.save-state:not(:empty)::before { content: "✓ "; color: var(--ok); }
+/* 12-09 底圖縮放＋移動 */
+.range.pan[hidden] { display: none; }
+.pan .hint .link { padding: 0 0 0 6px; }
+canvas.pannable { cursor: grab; touch-action: none; }
+canvas.pannable.panning { cursor: grabbing; }
+.link { border: 0; background: none; padding: 0 8px; font-size: 13px; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.link:hover { color: var(--err); }
+.icon-btn { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--muted); cursor: pointer; }
+.icon-btn:hover { background: var(--tray); color: var(--err); }
+.icon-btn:active { transform: scale(.92); }
+/* 提醒：細框單行＋淡彩圖示、中間細分隔線（使用者 2026-12-09 從 3 款挑 B；變體在 分析/提醒框變體/） */
+.remind { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0; padding: 7px 16px 7px 7px; border: 1px solid var(--field); border-radius: 20px; font-size: 13px; line-height: 20px; color: var(--muted); }
+.remind .seg-b { display: inline-flex; align-items: center; gap: 8px; }
+.remind .seg-b + .seg-b::before { content: ""; width: 1px; height: 16px; margin-right: 6px; background: var(--line); }
+.remind .ic { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; }
+.remind .ic { background: #F2F2F7; color: var(--muted); }   /* 圖示淺灰底＋灰箭頭（使用者 2026-12-09 從綠／藍改淺灰；#F2F2F7＝Apple systemGray6） */
+.remind b { color: var(--ink); font-weight: 600; }
+@media (max-width: 960px) { .remind { flex-direction: column; align-items: stretch; gap: 6px; padding: 7px 12px 7px 7px; border-radius: 19px; } .remind .seg-b { align-items: flex-start; } .remind .seg-b + .seg-b::before { display: none; } .remind .seg-b > span:last-child { padding-top: 2px; } }
+@media (max-width: 960px) { .file-bar { margin-left: 0; flex-wrap: wrap; } }
+
+
+/* 小樹歌單：封面清單 */
+.cover-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.cover-list li { position: relative; }
+.cover-list li.extra { opacity: .35; }
+.cover-list img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 9px; }
+.cover-list span { position: absolute; top: 4px; left: 4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: rgba(0,0,0,.7); color: #fff; font-size: 11px; line-height: 20px; text-align: center; font-weight: 600; }
+/* 封面縮圖：拖曳換順序、右上角 X 拿掉 */
+.cover-list li[draggable="true"] { cursor: grab; }
+.cover-list li[draggable="true"]:active { cursor: grabbing; }
+.cover-list li.dragging { opacity: .4; }
+.cover-list li.drop-l::before, .cover-list li.drop-r::after { content: ""; position: absolute; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--ink); }
+.cover-list li.drop-l::before { left: -6px; }
+.cover-list li.drop-r::after { right: -6px; }
+.cover-list .x { position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: rgba(0,0,0,.7); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.cover-list .x:hover { background: #000; }
+.is-tree .pv-row { display: grid; grid-template-columns: 1923fr 1000fr;   /* 小樹：App 版和封面並排、一樣高 */ gap: 16px; align-items: start; }
+.is-tree .pv-row .pv canvas { width: 100%; }
+
+/* Box 顏色（比底色那排小一號） */
+.box-color { margin-top: 10px; }
+.box-color .sub { display: block; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.swatches.small { gap: 8px; }
+.swatches.small button, .swatches.small .picker { width: 32px; height: 32px; }
+
+/* 色塊換到第二排時，留出「推薦／原本」小字的高度，不讓字壓到下一排 */
+.swatches, .swatches.small { row-gap: 28px; }
+.box-color .msg + .sub { margin-top: 10px; }   /* 「Box 文字顏色」跟上面那排隔開 */
+
+/* ───────── 選色工具面板（colorpicker.js；仿 Figma，配色跟本站一樣用白卡） ───────── */
+.cp-pop { position: fixed; z-index: 50; width: 248px; padding: 14px; background: #FFF; border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.18), 0 0 0 1px var(--line); display: flex; flex-direction: column; gap: 12px; }
+.cp-pop .cp-mode { align-self: flex-start; }
+.cp-pop .cp-mode button { padding: 5px 16px; font-size: 13px; }
+.cp-grad { display: flex; align-items: center; gap: 6px; }
+.cp-bar { position: relative; flex: 1; height: 28px; border-radius: 8px; background: var(--g), repeating-conic-gradient(#DDD 0 25%, #FFF 0 50%) 0 0 / 10px 10px; box-shadow: inset 0 0 0 1px var(--line); }
+.cp-stop { position: absolute; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 5px; background: var(--c); box-shadow: 0 0 0 2px #FFF, 0 0 0 3px var(--field); cursor: pointer; }
+.cp-stop[data-i="0"] { left: 4px; }
+.cp-stop[data-i="1"] { right: 4px; }
+.cp-stop.on { box-shadow: 0 0 0 2px #FFF, 0 0 0 4px #00A0F2; }
+.cp-ic { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: none; display: grid; place-items: center; cursor: pointer; color: var(--ink); flex: none; }
+.cp-ic:hover { background: var(--tray); }
+.cp-ic svg { transition: transform .15s; }
+.cp-dirtxt { margin: -6px 0 0; font-size: 11px; line-height: 16px; color: var(--muted); }
+.cp-sv { position: relative; height: 160px; border-radius: 8px; cursor: crosshair; touch-action: none; }
+.cp-thumb { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; box-shadow: 0 0 0 2px #FFF, 0 0 0 3px rgba(0,0,0,.3); pointer-events: none; }
+.cp-row { display: flex; align-items: center; gap: 8px; }
+.cp-sliders { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.cp-hue, .cp-alpha { position: relative; height: 12px; border-radius: 6px; cursor: pointer; touch-action: none; }
+.cp-hue { background: linear-gradient(to right, #F00, #FF0, #0F0, #0FF, #00F, #F0F, #F00); }
+.cp-alpha { background: repeating-conic-gradient(#DDD 0 25%, #FFF 0 50%) 0 0 / 8px 8px; }
+.cp-alpha b { position: absolute; inset: 0; border-radius: 6px; }
+.cp-knob { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; box-shadow: 0 0 0 2px #FFF, 0 1px 3px rgba(0,0,0,.4); pointer-events: none; }
+.cp-alpha .cp-knob { background: #FFF; }
+.cp-fields { display: flex; gap: 6px; }
+.cp-fields label { display: flex; align-items: center; gap: 2px; height: 32px; padding: 0 8px; border-radius: 8px; background: var(--tray); font-size: 13px; color: var(--muted); }
+.cp-fields input { width: 100%; border: 0; background: none; font: inherit; color: var(--ink); padding: 0; outline: none; }
+.cp-hex { flex: 1; }
+.cp-a { width: 64px; }
+.cp-a input { text-align: right; }
+
+/* 「回到置中」：有邊框的小膠囊（使用者 2026-12-09 指定） */
+.pill-sm { display: inline-flex; align-items: center; height: 24px; margin-left: 8px; padding: 0 10px; border: 1px solid var(--field); border-radius: 999px; background: none; color: var(--ink); font: inherit; font-size: 12px; line-height: 1; cursor: pointer; vertical-align: middle; transition: border-color .15s; }
+.pill-sm:hover { border-color: var(--field-hover); }
+
+/* TKK 頁（使用者 2026-12-09 加）：預覽卡照實際比例縮小排 */
+.tkk-grid { display: flex; flex-wrap: wrap; gap: 20px 16px; align-items: flex-start; }
+.tkk-break { flex-basis: 100%; height: 0; }   /* 強制換行用（tkk.js 的 PV_BREAK） */
+.tkk-card { display: grid; gap: 8px; max-width: 100%; }
+.tkk-card canvas { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow), 0 0 0 1px var(--line); }
+.tkk-fest { display: grid; gap: 2px; margin-top: 4px; }
+.tkk-fest .check, .check.tkk-all { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 24px; cursor: pointer; }
+.check.tkk-all { margin-top: 10px; font-weight: 600; }
+.tkk-fest input, .tkk-all input { width: 16px; height: 16px; margin: 0; accent-color: var(--ink); }

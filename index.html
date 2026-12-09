@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SV Banner</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>SV Banner</h1>
+  <div class="seg small" id="siteSeg" role="tablist" aria-label="出哪一種圖">
+    <button type="button" class="on" data-site="feature">Feature</button>
+    <button type="button" data-site="tkk">TKK</button>
+  </div>
+  <div class="file-bar">
+    <span class="save-state" id="saveState"></span>
+    <button type="button" class="ghost ic" id="openFile"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5"/><path d="m7 10 5-5 5 5"/><path d="M5 20h14"/></svg>匯入舊檔</button>
+    <button type="button" class="ghost solid ic" id="saveFile"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>出圖＋存檔</button>
+    <button type="button" class="icon-btn" id="reset" title="清空頁面" aria-label="清空頁面"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg></button>
+    <input type="file" id="workFile" accept=".svbanner,.svfeature,.svtree,.zip,application/json,application/zip" hidden>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="這次要出的圖"></nav>
+
+<main class="layout" id="featureView">
+  <!-- 左：照順序填 -->
+  <form class="panel" id="form" autocomplete="off" onsubmit="return false">
+
+    <!-- 這一張要做哪一種（切的是目前選中的分頁） -->
+    <section class="step mode-step">
+      <div class="seg" id="modeSeg" role="tablist" aria-label="這一張的版型">
+        <button type="button" class="on" data-mode="cover" role="tab">一般歌單</button>
+        <button type="button" data-mode="tree" role="tab">小樹</button>
+        <button type="button" data-mode="full" role="tab">滿版</button>
+      </div>
+    </section>
+
+    <section class="step" data-notree>
+      <h2><b>1</b>選 Label</h2>
+      <div class="chips" id="labels"></div>
+    </section>
+
+    <section class="step" data-tree hidden>
+      <h2><b>1</b>選 Part 幾</h2>
+      <div class="chips" id="parts"></div>
+    </section>
+
+    <section class="step" data-tree hidden>
+      <h2><b>2</b>上傳歌曲封面</h2>
+      <label class="drop" id="treeDrop">
+        <input type="file" id="treeFile" accept="image/*" multiple hidden>
+        <span class="drop-txt"><svg class="up-ic" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="選圖片"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><small>可選取和拖曳多張圖，或直接貼上（⌘V）</small></span>
+      </label>
+      <p class="msg" id="coverMsg"></p>
+      <ol class="cover-list" id="coverList"></ol>
+      <p class="hint">拖曳可調整順序</p>
+    </section>
+
+    <section class="step" data-tree hidden>
+      <h2><b>3</b>換底圖</h2>
+      <label class="drop" id="treeBgDrop">
+        <input type="file" id="treeBgFile" accept="image/*" hidden>
+        <img id="treeBgThumb" alt="" hidden>
+        <span class="drop-txt" id="treeBgTxt"><svg class="up-ic" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="選圖片"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><small>可選取或拖曳一張圖</small></span>
+      </label>
+      <button type="button" class="link" id="treeBgReset" hidden>拿掉底圖</button>
+      <div class="range pan" id="treeBgPan" hidden>
+        <span class="lab">縮放底圖</span>
+        <div class="range-row"><small>小</small><input type="range" id="treeBgZoom" min="100" max="300" value="100"><small>大</small></div>
+        <p class="hint">可拖曳右圖調整底圖位置<button type="button" class="pill-sm" id="treeBgPosReset">回到置中</button></p>
+      </div>
+    </section>
+
+    <section class="step" data-tree hidden>
+      <h2><b>4</b>選底色</h2>
+      <p class="hint top0">上傳底圖會自動選色；也可點調色盤自行微調。「原本」＝原本的藍色</p>
+      <div class="swatches" id="treeSwatches"></div>
+      <p class="msg" id="treeColorMsg"></p>
+      <div class="range">
+        <span class="lab">模糊範圍</span>
+        <div class="range-row"><small>少</small><input type="range" id="treeBlurRange" min="0" max="100" value="0"><small>多</small></div>
+        <p class="hint">底圖太花、字看不清楚時，往「多」拉一點。</p>
+      </div>
+    </section>
+
+    <section class="step" data-notree>
+      <h2><b>2</b><span data-cover>上傳封面</span><span data-full hidden>上傳滿版圖</span></h2>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/*" multiple hidden>
+        <img id="thumb" alt="" hidden>
+        <button type="button" class="x drop-x" id="dropX" title="刪除這張" aria-label="刪除這張" hidden><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <span class="drop-txt" id="dropTxt"><svg class="up-ic" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="選圖片"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><small>可選取和拖曳多張圖，或直接貼上（⌘V）</small></span>
+      </label>
+      <p class="hint" data-cover>圖片非1:1會自動裁切</p>
+      <div class="range pan" data-cover id="bgPan" hidden>
+        <span class="lab">縮放背景</span>
+        <div class="range-row"><small>小</small><input type="range" id="bgZoom" min="100" max="300" value="100"><small>大</small></div>
+        <p class="hint">可拖曳右圖調整背景位置<button type="button" class="pill-sm" id="bgReset">回到置中</button></p>
+      </div>
+      <p class="hint" data-full hidden>圖片會自動裁成網頁版 2000×960、App 版 1500×780，請把重點放在中間。</p>
+    </section>
+
+    <section class="step text-step" data-cover>
+      <h2><b>3</b>填文字</h2>
+      <div class="field">
+        <span class="lab">Title<i>Enter可換行（最多兩行）</i></span>
+        <textarea id="title" rows="2" placeholder="例：不聽老人言"></textarea>
+        <label class="check" id="oneLineBox"><input type="checkbox" id="oneLine">必須一行（勾選會自動把字縮放）</label>
+        <p class="msg" id="titleMsg"></p>
+      </div>
+      <div class="field">
+        <span class="lab">音樂人 / Subtitle</span>
+        <input type="text" id="subtitle" placeholder="例：巨大的轟鳴">
+        <p class="msg" id="subtitleMsg"></p>
+      </div>
+      <div class="field sep">
+        <p class="sep-tag">選填</p>
+        <span class="lab">Box 膠囊字</span>
+        <input type="text" id="box" placeholder="例：暖身歌單">
+        <div class="box-color" id="boxColorRow" hidden>
+          <span class="sub">膠囊底色</span>
+          <div class="swatches small" id="boxSwatches"></div>
+          <p class="msg" id="boxColorMsg"></p>
+          <span class="sub">Box 文字顏色</span>
+          <div class="swatches small" id="boxTextSwatches"></div>
+          <p class="msg" id="boxTextColorMsg"></p>
+        </div>
+      </div>
+      <div class="field">
+        <span class="lab">合作 / DEMO / 備註</span>
+        <input type="text" id="status" placeholder="例：（ft. ABC)、（demo.)...">
+        <p class="msg" id="statusMsg"></p>
+      </div>
+    </section>
+
+    <section class="step" data-cover>
+      <h2><b>4</b>選底色</h2>
+      <p class="hint top0">上傳封面會自動選色；也可點調色盤自行微調</p>
+      <div class="swatches" id="swatches"></div>
+      <p class="msg" id="colorMsg"></p>
+      <div class="range">
+        <span class="lab">模糊範圍</span>
+        <div class="range-row"><small>少</small><input type="range" id="blurRange" min="0" max="100" value="0"><small>多</small></div>
+        <p class="hint">背景圖太花、字看不清楚時，往「多」拉一點。</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <h2><b data-cover>5</b><b data-full hidden>3</b><b data-tree hidden>5</b>標籤底色</h2>
+      <div class="seg small" id="labelStyle">
+        <button type="button" class="on" data-v="dark">深</button>
+        <button type="button" data-v="light">淺</button>
+      </div>
+    </section>
+  </form>
+
+  <!-- 右：即時預覽＋下載 -->
+  <section class="preview">
+    <p class="remind">
+      <span class="seg-b"><span class="ic save"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span><span>完稿點 <b>出圖＋存檔</b> 會下載一包zip  (含圖＋製作檔.svbanner）</span></span>
+      <span class="seg-b"><span class="ic open"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5"/><path d="m7 10 5-5 5 5"/><path d="M5 20h14"/></svg></span><span><b>匯入舊檔</b> 可匯入過去.svbanner進行微調</span></span>
+      <span class="seg-b"><span class="ic"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg></span><span><b>清空頁面</b></span></span>
+    </p>
+    <div class="pv">
+      <div class="pv-head"><span>網頁版 <i>2000×960</i><button type="button" class="icon-dl" data-dl="web" title="下載這張" aria-label="下載這張"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></button></span></div>
+      <canvas id="cv-web" width="2000" height="960"></canvas>
+    </div>
+    <div class="pv-row">
+      <div class="pv pv-app">
+        <div class="pv-head"><span>App 版 <i>1500×780</i><button type="button" class="icon-dl" data-dl="app" title="下載這張" aria-label="下載這張"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></button></span></div>
+        <canvas id="cv-app" width="1500" height="780"></canvas>
+      </div>
+      <div class="pv" data-tree hidden>
+        <div class="pv-head"><span>封面 <i>1080×1080</i><button type="button" class="icon-dl" data-dl="cover" title="下載這張" aria-label="下載這張"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></button></span></div>
+        <canvas id="cv-cover" width="1080" height="1080"></canvas>
+      </div>
+    </div>
+    <div class="dl-bar">
+      <p class="msg err" id="blockMsg"></p>
+    </div>
+  </section>
+</main>
+
+<!-- TKK 補檔廣告（頂列切到 TKK 才出現；畫法在 tkk.js） -->
+<main class="layout" id="tkkView" hidden>
+  <form class="panel" autocomplete="off" onsubmit="return false">
+    <section class="step">
+      <h2><b>1</b>上傳封面</h2>
+      <label class="drop" id="tkkDrop">
+        <input type="file" id="tkkFile" accept="image/*" hidden>
+        <img id="tkkThumb" alt="" hidden>
+        <button type="button" class="x drop-x" id="tkkDropX" title="刪除這張" aria-label="刪除這張" hidden><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <span class="drop-txt" id="tkkDropTxt"><svg class="up-ic" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="選圖片"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><small>可選取或拖曳一張圖，或直接貼上（⌘V）</small></span>
+      </label>
+      <p class="hint">圖片非1:1會自動裁切</p>
+    </section>
+    <section class="step text-step">
+      <h2><b>2</b>填文字</h2>
+      <div class="field">
+        <span class="lab">歌名</span>
+        <input type="text" id="tkkSong" placeholder="例：古董相機">
+        <p class="msg" id="tkkSongMsg"></p>
+      </div>
+      <div class="field">
+        <span class="lab">音樂人</span>
+        <input type="text" id="tkkArtist" placeholder="例：Yoyo 岑寧兒">
+        <p class="msg" id="tkkArtistMsg"></p>
+      </div>
+    </section>
+    <section class="step">
+      <h2><b>3</b>北影尺寸<i class="opt">（選填）</i></h2>
+      <p class="hint top0">需要再勾選，下滑看預覽</p>
+      <label class="check tkk-all"><input type="checkbox" id="tkkFestAll">全選</label>
+      <div class="tkk-fest" id="tkkFestList"></div>
+    </section>
+  </form>
+  <section class="preview">
+    <div class="tkk-grid" id="tkkGrid"></div>
+  </section>
+</main>
+
+<script src="templates.js"></script>
+<script src="colorpicker.js"></script>
+<script src="tree-assets.js"></script>
+<script src="tree.js"></script>
+<script src="tkk-assets.js"></script>
+<script src="tkk.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
