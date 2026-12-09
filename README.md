@@ -1,6 +1,4 @@
-# SV Banner
-
-SV速速出圖小工具
+# SV速速出圖小工具
 
 - 行銷：https://sv-designer.github.io/svbanner/
 - 電商：https://sv-designer.github.io/svbanner/B/
