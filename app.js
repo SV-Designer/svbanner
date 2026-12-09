@@ -205,7 +205,7 @@
     $('oneLine').checked = state.oneLine; syncOneLine();
     $('blurRange').value = $('treeBlurRange').value = Math.round(state.blurShift * 100);
     // 12-09 底圖縮放：有圖才出現
-    $('bgPan').hidden = !state.img; $('bgZoom').value = Math.round((state.bgPos || { z: 1 }).z * 100);
+    $('bgPan').hidden = !state.img || state.mode !== 'cover'; $('bgZoom').value = Math.round((state.bgPos || { z: 1 }).z * 100);
     $('treeBgPan').hidden = !state.treeBg; $('treeBgZoom').value = Math.round((state.treeBgPos || { z: 1 }).z * 100);
     const has = !!state.img;
     $('thumb').hidden = !has; if (has) $('thumb').src = state.imgUrl; else $('thumb').removeAttribute('src');
