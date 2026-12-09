@@ -4,7 +4,7 @@
 
 **網址：https://sv-designer.github.io/svbanner/**
 
-不用安裝、不用登入，用瀏覽器打開就能用（建議 Chrome）。
+免安裝登入，瀏覽器打開即用（建議 Chrome）。
 
 ## Feature（頂列切「Feature」）
 
