@@ -17,7 +17,7 @@ window.SV_CONFIG = {
   labels: [
     { name: '推薦單曲', text: '推薦單曲' },
     { name: '推薦專輯', text: '推薦專輯' },
-    { name: '主題歌單', text: '主題歌單', full: true },
+    { name: '主題歌單', text: '主題歌單' },   // 滿版不給選（使用者 2026-12-10）
     { name: '特別企劃', text: '特別企劃', full: true },
     // { name: '小樹歌單', text: '小樹歌單' },   // 不放這裡：小樹有自己一種分頁（使用者指定）
     { name: '新歌搶聽', text: '新歌搶聽' },
