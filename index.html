@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SV Banner</title>
+<title>SV maker</title>
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 <body>
 
 <header class="top">
-  <h1>SV Banner</h1>
+  <h1>SV maker</h1>
   <div class="seg small" id="siteSeg" role="tablist" aria-label="出哪一種圖">
     <button type="button" class="on" data-site="feature">Feature</button>
     <button type="button" data-site="tkk">TKK</button>
@@ -65,7 +65,7 @@
       <h2><b>2</b>上傳歌曲封面</h2>
       <label class="drop" id="treeDrop">
         <input type="file" id="treeFile" accept="image/*" multiple hidden>
-        <span class="drop-txt"><svg class="up-ic" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="選圖片"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><small>可選取和拖曳多張圖，或直接貼上（⌘V）</small></span>
+        <span class="drop-txt"><svg class="up-ic" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="選圖片"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><small>可一次上傳多張圖，或直接貼上（⌘V）</small></span>
       </label>
       <p class="msg" id="coverMsg"></p>
       <ol class="cover-list" id="coverList"></ol>
@@ -105,10 +105,9 @@
         <input type="file" id="file" accept="image/*" multiple hidden>
         <img id="thumb" alt="" hidden>
         <button type="button" class="x drop-x" id="dropX" title="刪除這張" aria-label="刪除這張" hidden><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-        <span class="drop-txt" id="dropTxt"><svg class="up-ic" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="選圖片"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><small>可選取和拖曳多張圖，或直接貼上（⌘V）</small></span>
+        <span class="drop-txt" id="dropTxt"><svg class="up-ic" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="選圖片"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><small>可一次上傳多張圖，或直接貼上（⌘V）</small></span>
       </label>
       <p class="hint" data-cover>圖片非1:1會自動裁切</p>
-      <p class="hint" data-m="sEntry sCB sFeat" hidden>圖片會自動裁切成各尺寸</p>
       <div class="range pan" id="bgPan" hidden>
         <span class="lab"><span data-m="cover sFeat">縮放背景</span><span data-m="sEntry sCB" hidden>縮放圖片</span></span>
         <div class="range-row"><small>小</small><input type="range" id="bgZoom" min="100" max="300" value="100"><small>大</small></div>
@@ -273,7 +272,6 @@
       </div>
     </div>
     <div class="dl-bar">
-      <p class="msg err" id="blockMsg"></p>
     </div>
   </section>
 </main>

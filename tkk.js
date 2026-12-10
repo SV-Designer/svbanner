@@ -1,4 +1,4 @@
-/* SV Banner｜TKK 補檔廣告（頂列切到 TKK 時用；一般不用改）
+/* SV maker｜TKK 補檔廣告（頂列切到 TKK 時用；一般不用改）
    版面數值、素材都從 Figma「TKK替補廣告（2026）」⭐️ Work 頁抽出來，打包在 tkk-assets.js
    （換模版：照 assets/tkk/README.md 重抽，再跑 zsh tools/build-tkk-assets.sh）
    畫法：深灰底 → 手機螢幕（模糊封面底＋封面＋固定 UI＋歌名／藝人，照 Figma 矩陣放進手機）→ 最上面疊 overlay（Logo、QR、下載鈕、手機外框） */

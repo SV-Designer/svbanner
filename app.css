@@ -1,4 +1,4 @@
-/* SV Banner｜外觀沿用 SV 小站（Apple 風：白底、灰托盤、白卡、膠囊鈕、1px 線框） */
+/* SV maker｜外觀沿用 SV 小站（Apple 風：白底、灰托盤、白卡、膠囊鈕、1px 線框） */
 :root {
   --bg: #FFFFFF;
   --ink: #000000;
@@ -213,7 +213,7 @@ canvas.pannable.panning { cursor: grabbing; }
 .swatches.small { gap: 8px; }
 .swatches.small button, .swatches.small .picker { width: 32px; height: 32px; }
 
-/* 色塊換到第二排時，留出「推薦／原本」小字的高度，不讓字壓到下一排 */
+/* 色塊換到第二排時，留出「自動／預設」小字的高度，不讓字壓到下一排 */
 .swatches, .swatches.small { row-gap: 28px; }
 .box-color .msg + .sub { margin-top: 10px; }   /* 「Box 文字顏色」跟上面那排隔開 */
 

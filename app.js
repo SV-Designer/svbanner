@@ -1,4 +1,4 @@
-/* SV Banner｜畫圖引擎（一般不用改；版面數值在 templates.js） */
+/* SV maker｜畫圖引擎（一般不用改；版面數值在 templates.js） */
 (() => {
   const C = window.SV_CONFIG, TREE = window.SVTree, SHOP = window.SVShop, SH = window.SV_SHOP;
   const $ = (id) => document.getElementById(id);
@@ -43,7 +43,7 @@
   $('siteSeg').querySelectorAll('button').forEach((b) => (b.onclick = () => { pick($('siteSeg'), b); window.SVTKK.show(b.dataset.site === 'tkk'); }));
   if (APP === 'shop') {   // 電商網站：沒有 Feature／TKK 切換鈕，站名不同
     $('siteSeg').hidden = true;
-    document.querySelector('.top h1').textContent = document.title = 'SV電商 Banner';
+    document.querySelector('.top h1').textContent = document.title = 'SVmerch maker';
     site = 'shop'; items = lists.shop; state = items[0];
   }
   // 換成某一站的分頁
@@ -251,7 +251,7 @@
     $('thumb').hidden = !has; if (has) $('thumb').src = state.imgUrl; else $('thumb').removeAttribute('src');
     drop.classList.toggle('has', has);
     $('dropX').hidden = !has;
-    $('dropTxt').innerHTML = has ? '換一張' : '<svg class="up-ic" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="選圖片"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><small>可選取和拖曳多張圖，或直接貼上（⌘V）</small>';
+    $('dropTxt').innerHTML = has ? '換一張' : '<svg class="up-ic" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="選圖片"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><small>可一次上傳多張圖，或直接貼上（⌘V）</small>';
     drawSwatches();
     drawTabs();
   }
@@ -430,7 +430,7 @@
     cfg.colors.slice(0, C.suggestColors).forEach((c, i) => {   // 舊暫存／舊製作檔可能存了 6 個，畫的時候也只取前幾個
       const b = document.createElement('button');
       b.type = 'button'; b.style.background = c; b.title = c;
-      if (i === 0 && !cfg.noRecommend) b.dataset.tag = '推薦';
+      if (i === 0 && !cfg.noRecommend) b.dataset.tag = '自動';
       if (c === cur) { b.classList.add('on'); matched = true; }
       b.onclick = () => { select(b); cfg.set(c); colorWarn(cfg); render(); };
       el.appendChild(b);
@@ -841,8 +841,6 @@
     $('drop').classList.toggle('bad', !!state.needImg && !state.img && state.mode !== 'tree');   // 點過出圖才亮紅框，傳了圖就消失
     $('treeDrop').classList.toggle('bad', !!state.needCovers && state.mode === 'tree' && state.covers.length < TREE.T.minCovers);
     $('treeBgDrop').classList.toggle('bad', !!state.needBg && state.mode === 'tree' && !state.treeBg);
-    $('blockMsg').textContent = state.why;
-    $('blockMsg').className = 'msg err';
     document.querySelectorAll('[data-dl]').forEach((b) => (b.disabled = !!state.why));
     scheduleSave();
     // 更新分頁縮圖與紅點
@@ -1076,14 +1074,14 @@
     // 舊的小樹製作檔（.svtree）→ 變成一個小樹分頁
     if (data && data.app === 'sv-tree') data = { app: 'sv-feature', current: 0, items: [{ mode: 'tree', part: data.part, labelStyle: data.labelStyle, covers: data.covers }] };
     const isShopFile = data && data.app === 'sv-feature' && (data.site === 'shop' || (data.items || []).some((d) => SHOP.is(d.mode)));
-    if (data && (data.app === 'sv-tkk' ? APP === 'shop' : isShopFile ? APP !== 'shop' : APP === 'shop')) { alert(isShopFile ? '這是電商的製作檔，請到「SV電商 Banner」網站匯入' : '這是行銷的製作檔，請到「SV Banner」網站匯入'); return; }
+    if (data && (data.app === 'sv-tkk' ? APP === 'shop' : isShopFile ? APP !== 'shop' : APP === 'shop')) { alert(isShopFile ? '這是電商的製作檔，請到「SVmerch maker」網站匯入' : '這是行銷的製作檔，請到「SV maker」網站匯入'); return; }
     if (data && data.app === 'sv-tkk') {   // TKK 的製作檔 → 切到 TKK 頁打開
       if (!confirm('打開製作檔會換掉 TKK 頁現在的內容，確定嗎？')) return;
       const b = $('siteSeg').querySelector('[data-site="tkk"]'); pick($('siteSeg'), b); window.SVTKK.show(true);
       await window.SVTKK.restore(data);
       return;
     }
-    if (!data || data.app !== 'sv-feature') { alert('這不是 SV Banner 的製作檔'); return; }
+    if (!data || data.app !== 'sv-feature') { alert('這不是 SV maker 的製作檔'); return; }
     if (!confirm('打開製作檔會換掉現在畫面上的圖，確定嗎？')) return;
     if (APP === 'feature') { pick($('siteSeg'), $('siteSeg').querySelector('[data-site="feature"]')); window.SVTKK.show(false); }
     const to = APP;

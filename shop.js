@@ -1,4 +1,4 @@
-/* SV Banner｜電商的畫法（入口 banner、CB＋霸方、Feature A 款）
+/* SV maker｜電商的畫法（入口 banner、CB＋霸方、Feature A 款）
    數值都在 templates.js 的 SV_SHOP；共用工具（斷行、背景模糊、角標…）由 app.js 傳進來（參數 H） */
 window.SVShop = (() => {
   const SH = window.SV_SHOP;
