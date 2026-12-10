@@ -127,6 +127,7 @@
     cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
   });
 
+  $('safeOn').addEventListener('change', (e) => document.querySelector('.preview').classList.toggle('show-safe', e.target.checked));   // 滿版安全範圍框開關（只是看，不存進製作檔）
   ['blurRange', 'treeBlurRange'].forEach((id) => $(id).addEventListener('input', (e) => { state.blurShift = e.target.value / 100; render(); }));
 
   /* ───────── 小樹：Part、封面清單 ───────── */

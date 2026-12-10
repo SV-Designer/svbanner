@@ -117,6 +117,7 @@
         <p class="hint"><span data-m="cover sFeat">可拖曳右圖調整背景位置</span><span data-m="sEntry sCB" hidden>可拖曳右圖調整圖片位置</span><button type="button" class="pill-sm" id="bgReset">回到置中</button></p>
       </div>
       <p class="hint" data-full hidden>圖片會自動裁成網頁版 2000×960、App 版 1500×780，請把重點放在中間。</p>
+      <div class="field" data-full hidden><label class="check"><input type="checkbox" id="safeOn">顯示安全範圍框</label></div>
     </section>
 
     <section class="step text-step" data-cover>
@@ -236,11 +237,13 @@
     <div class="pv" data-m="cover full tree sFeat">
       <div class="pv-head"><span>網頁版 <i>2000×960</i><button type="button" class="icon-dl" data-dl="web" title="下載這張" aria-label="下載這張"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></button></span></div>
       <canvas id="cv-web" width="2000" height="960"></canvas>
+      <img class="safe" src="assets/safe-web.svg" alt="" data-full hidden>
     </div>
     <div class="pv-row" data-m="cover full tree sFeat">
       <div class="pv pv-app">
         <div class="pv-head"><span>App 版 <i>1500×780</i><button type="button" class="icon-dl" data-dl="app" title="下載這張" aria-label="下載這張"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></button></span></div>
         <canvas id="cv-app" width="1500" height="780"></canvas>
+        <img class="safe" src="assets/safe-app.svg" alt="" data-full hidden>
       </div>
       <div class="pv" data-tree hidden>
         <div class="pv-head"><span>封面 <i>1080×1080</i><button type="button" class="icon-dl" data-dl="cover" title="下載這張" aria-label="下載這張"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></button></span></div>
@@ -323,8 +326,9 @@
     <p class="help-row"><span class="num">1</span><span>完稿點 <span class="ghost solid ic"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>出圖＋存檔</span> 會下載一包zip  (含圖＋製作檔.svbanner）</span></p>
     <p class="help-row"><span class="num">2</span><span><span class="ghost ic"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5"/><path d="m7 10 5-5 5 5"/><path d="M5 20h14"/></svg>匯入舊檔</span> 可匯入過去.svbanner進行微調</span></p>
     <p class="help-row"><span class="num">3</span><span class="help-inline"><svg class="help-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg><b>清空頁面</b></span></p>
+    <p class="help-row"><span class="num">4</span><span>網站會自動暫存目前進度在該瀏覽器，但保險起見建議手動存檔</span></p>
   </div>
-  <a class="help-link only-feature" href="https://app.notion.com/p/streetvoice/SV-313147c2c912800495e0c9e7f954c63d?source=copy_link" target="_blank" rel="noopener">模版指南</a>
+  <a class="help-link only-feature" href="https://app.notion.com/p/streetvoice/SV-432147c2c91280e08f92f3aeeb3be932?source=copy_link" target="_blank" rel="noopener">模版指南</a>
   <a class="help-link only-shop" href="https://app.notion.com/p/streetvoice/SV-313147c2c91280a0b3aadb6b9c3634ce?source=copy_link" target="_blank" rel="noopener">模版指南</a>
 </div>
 <script>

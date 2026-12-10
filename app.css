@@ -286,3 +286,9 @@ html[data-app="shop"] .only-feature, html:not([data-app="shop"]) .only-shop { di
 .help-row b { color: var(--ink); font-weight: 600; }
 .help-inline { display: inline-flex; align-items: center; gap: 6px; }
 .help-ico { flex: none; color: var(--muted); }   /* 清空頁面前的圓圈箭頭＝頂列清空頁面同款（使用者 12-09 要） */
+
+/* 滿版安全範圍框：疊在預覽圖上（只看、不會進下載的圖），勾選才顯示 */
+.pv { position: relative; }
+.pv .safe { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; border-radius: 12px; pointer-events: none; }
+.pv-app .safe { width: 75%; }
+.preview:not(.show-safe) .safe { display: none; }
